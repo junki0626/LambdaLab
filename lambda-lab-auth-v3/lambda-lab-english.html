@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#101116" />
+<title>λ Lab — Mathematical Exploration Community</title>
+<style>
+:root{--bg:#101116;--panel:#171922;--panel2:#1d202b;--line:#292d39;--muted:#9299aa;--text:#f2f3f7;--accent:#8bbbd0;--blue:#69a9c5;--green:#4adea5;--yellow:#f5c76b;--red:#fb8585}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.topbar{height:58px;border-bottom:1px solid #242631;display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;background:#101116ed;backdrop-filter:blur(14px);z-index:5}.brand{font-weight:800;letter-spacing:.2px;cursor:pointer}.brand span{color:var(--accent)}.top-actions{display:flex;gap:10px;align-items:center}.top-actions button,.ghost{border:1px solid var(--line);background:transparent;color:#cbd0dc;border-radius:9px;padding:8px 12px}.wrap{max-width:1120px;margin:0 auto;padding:46px 28px 90px}.hero{padding:52px 48px;border:1px solid #405b69;border-radius:22px;background:linear-gradient(108deg,#367fae 0%,#456875 52%,#a6322b 100%);min-height:220px;display:flex;flex-direction:column;justify-content:center;margin-bottom:42px}.eyebrow{display:none}.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.1;margin:12px 0}.hero p{display:none}.section-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 18px}.section-head h2{font-size:21px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.category{padding:22px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#1b1e28,#151720);text-align:left;color:inherit;transition:.18s;min-height:148px}.category:hover{border-color:#527f94;transform:translateY(-2px);background:#1d2030}.cat-top{display:flex;justify-content:space-between;align-items:center}.cat-icon{font-size:23px}.cat-count{font-size:12px;color:var(--muted);background:#242735;padding:4px 8px;border-radius:20px}.category h3{font-size:18px;margin:13px 0 5px}.category p{color:#a8adbc;font-size:13px;margin:0}.footer{border-top:1px solid var(--line);margin-top:46px;padding-top:18px;color:#707789;font-size:12px;display:flex;justify-content:space-between;gap:12px}.hidden{display:none!important}.back{color:#aeb4c4;background:none;border:0;padding:0;margin-bottom:22px}.back:hover{color:white}.board-title{display:flex;align-items:center;gap:14px;margin-bottom:8px}.board-title .icon{font-size:30px}.board-title h1{font-size:32px;margin:0}.board-desc{color:var(--muted);margin:0 0 26px}.board-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}.search{background:#171a23;border:1px solid var(--line);border-radius:9px;padding:10px 13px;color:white;width:min(300px,55vw);outline:none}.search:focus,input:focus,textarea:focus,select:focus{border-color:#6da6bd;outline:none}.primary{background:#397f9f;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-weight:700}.primary:hover{background:#4a91b0}.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:start}.column{background:#151821;border:1px solid #252a36;border-radius:14px;padding:13px;min-height:240px}.column-head{display:flex;align-items:center;justify-content:space-between;padding:3px 3px 12px;font-weight:700}.status-label{display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.count{color:var(--muted);font-size:12px}.cards{display:flex;flex-direction:column;gap:9px}.topic{background:#1c202b;border:1px solid #2a3040;border-radius:10px;padding:13px}.topic h3{font-size:14px;margin:0 0 5px;overflow-wrap:anywhere}.topic p{font-size:12px;color:#a7adbd;margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}.topic-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}.topic small{font-size:11px;color:#81899a}.topic select{background:#252a38;color:#cbd2e0;border:1px solid #353c4d;border-radius:7px;padding:5px;font-size:11px;max-width:125px}.empty{color:#71798b;text-align:center;padding:30px 8px;font-size:13px}.modal-backdrop{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:18px;z-index:10}.modal{width:min(520px,100%);background:#191c26;border:1px solid #34394a;border-radius:16px;padding:24px;box-shadow:0 24px 90px #0009}.modal h2{margin:0 0 5px;font-size:21px}.modal .hint{color:var(--muted);font-size:13px;margin:0 0 20px}.field{display:block;margin:14px 0}.field span{display:block;font-size:13px;color:#c7ccda;margin-bottom:7px}.field input,.field textarea{width:100%;background:#11141c;border:1px solid #343a49;border-radius:9px;color:white;padding:11px 12px}.field textarea{min-height:100px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.notice{font-size:12px;color:#a4aabd;margin-top:18px}.notice strong{color:#e8c77c}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#282d3a;border:1px solid #42495c;padding:10px 16px;border-radius:10px;z-index:20;box-shadow:0 8px 30px #0008}.loading{color:var(--muted);padding:25px}.status-start{background:var(--yellow)}.status-progress{background:var(--blue)}.status-done{background:var(--green)}
+@media(max-width:720px){.topbar{padding:0 16px}.wrap{padding:26px 16px 60px}.hero{padding:34px 24px;min-height:190px}.category-grid{grid-template-columns:1fr}.columns{grid-template-columns:1fr}.column{min-height:130px}.board-title h1{font-size:27px}.board-toolbar{align-items:stretch;flex-direction:column}.search{width:100%}.footer{flex-direction:column}}
+
+.detail-panel{background:#151821;border:1px solid #292d39;border-radius:16px;padding:24px}
+.detail-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.detail-top h1{font-size:30px;margin:7px 0}
+.detail-meta,.subtle{color:var(--muted);font-size:12px}
+.detail-top select{background:#252a38;color:#cbd2e0;border:1px solid #353c4d;border-radius:8px;padding:8px}
+.detail-description{white-space:pre-wrap;color:#c2c7d4;margin:18px 0 26px;overflow-wrap:anywhere}
+.detail-section{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+.detail-section h2{font-size:18px;margin:0 0 14px}
+.attachment-list,.comment-list{display:flex;flex-direction:column;gap:9px}
+.attachment{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;background:#1c202b;border:1px solid #2a3040;border-radius:9px;overflow-wrap:anywhere}
+.attachment a{color:#9bc9dc;text-decoration:none}.attachment small{color:var(--muted);font-size:11px}
+.upload-row{display:flex;gap:10px;align-items:center;margin-top:13px;flex-wrap:wrap}
+.upload-row input{max-width:100%;color:#cbd0dc;font-size:12px}
+.comment{background:#1c202b;border:1px solid #2a3040;border-radius:10px;padding:13px}
+.comment-head{display:flex;justify-content:space-between;gap:10px;color:#aeb4c4;font-size:12px;margin-bottom:7px}
+.comment-body{white-space:pre-wrap;overflow-wrap:anywhere;color:#e1e4ec}
+.comment-form{display:flex;flex-direction:column;gap:10px;margin-top:15px}
+.comment-form input,.comment-form textarea{width:100%;background:#11141c;border:1px solid #343a49;border-radius:9px;color:white;padding:11px 12px}
+.comment-form textarea{min-height:90px;resize:vertical}
+.topic{cursor:pointer}.topic:hover{border-color:#527f94}
+@media(max-width:720px){.detail-panel{padding:17px}.detail-top{flex-direction:column}.upload-row{align-items:stretch;flex-direction:column}.upload-row .primary{width:100%}}
+.auth-error{color:#fb8585;font-size:12px;min-height:18px;margin-top:8px}.auth-switch{background:none;border:0;color:#9bc9dc;padding:8px 0;font-size:13px}</style>
+</head>
+<body>
+<header class="topbar"><div class="brand" id="homeBrand"><span>λ</span> Lab</div><div class="top-actions"><button class="ghost" id="authBtn">Log in</button><button class="ghost hidden" id="logoutBtn">Log out</button><button class="ghost" id="aboutBtn">About</button></div></header>
+<main class="wrap">
+<section id="homeView">
+  <div class="hero"><h1>λ Lab</h1></div>
+  <div class="section-head"><div><h2>Explore topics</h2><p>Choose a field that interests you and start exploring.</p></div></div>
+  <div class="category-grid" id="categoryGrid">
+    <button class="category" data-cat="logic"><div class="cat-top"><span class="cat-icon">🔥</span><span class="cat-count">0 topics</span></div><h3>Logic</h3><p>Explore and discuss mathematical logic beyond equations.</p></button>
+    <button class="category" data-cat="calculus"><div class="cat-top"><span class="cat-icon">⚙️</span><span class="cat-count">0 topics</span></div><h3>λ Calculus</h3><p>Explore computation and mathematics using functions alone.</p></button>
+    <button class="category" data-cat="simulation"><div class="cat-top"><span class="cat-icon">🌀</span><span class="cat-count">0 topics</span></div><h3>Simulation</h3><p>Simulate mathematical models, equations, and graphs.</p></button>
+    <button class="category" data-cat="graph-art"><div class="cat-top"><span class="cat-icon">🎨</span><span class="cat-count">0 topics</span></div><h3>Graph Art</h3><p>Create artwork and visual patterns using mathematical equations.</p></button>
+    <button class="category" data-cat="other-math"><div class="cat-top"><span class="cat-icon">🧩</span><span class="cat-count">0 topics</span></div><h3>Other Math</h3><p>Explore mathematical questions and challenges from any other field.</p></button>
+  </div>
+</section>
+<section id="boardView" class="hidden">
+  <button class="back" id="backBtn">← All categories</button>
+  <div class="board-title"><span class="icon" id="boardIcon"></span><h1 id="boardName"></h1></div>
+  <p class="board-desc" id="boardDesc"></p>
+  <div class="board-toolbar"><input class="search" id="searchInput" placeholder="Search topics..." /><button class="primary" id="addBtn">＋ Add a topic</button></div>
+  <div id="boardContent" class="loading">Loading topics...</div>
+  <div class="notice" id="connectionNotice"></div>
+</section>
+
+<section id="detailView" class="hidden">
+  <button class="back" id="detailBackBtn">← Back to topics</button>
+  <div class="detail-panel">
+    <div class="detail-top"><div><div class="eyebrow" id="detailCategory"></div><h1 id="detailTitle"></h1><div class="detail-meta" id="detailMeta"></div></div><select id="detailStatus" aria-label="Change progress status"></select></div>
+    <p class="detail-description" id="detailDescription"></p>
+    <div class="detail-section"><h2>Files & Resources</h2><div id="attachmentList" class="attachment-list"></div>
+      <form id="uploadForm" class="upload-row"><input type="file" id="fileInput" required /><button class="primary" type="submit">Upload file</button></form>
+      <p class="subtle">PDF, images, CSV, code and other research files · Maximum 10 MB</p>
+    </div>
+    <div class="detail-section"><h2>Discussion</h2><div id="commentList" class="comment-list"></div>
+      <form id="commentForm" class="comment-form"><input name="author" maxlength="30" placeholder="Name (optional)" /><textarea name="content" maxlength="3000" required placeholder="Share your thoughts or ask a question about this topic."></textarea><button class="primary" type="submit">Post comment</button></form>
+    </div>
+  </div>
+</section>
+</main>
+<div id="modalRoot"></div><div id="toastRoot"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Configure the two values below before deployment. Database settings are not exposed to visitors.
+const SUPABASE_URL = 'https://lstfxclclsornwxrvvlc.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_8CSV4AcuYFnIlh8HL-MKhA_i3G7MUH2';
+const STORAGE_BUCKET = 'topic-files';
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
+
+const CATEGORIES = {
+ logic:{name:'Logic',icon:'🔥',desc:'Explore and discuss mathematical logic beyond equations.'},
+ calculus:{name:'λ Calculus',icon:'⚙️',desc:'Explore computation and mathematics using functions alone.'},
+ simulation:{name:'Simulation',icon:'🌀',desc:'Simulate mathematical models, equations, and graphs.'},
+ 'graph-art':{name:'Graph Art',icon:'🎨',desc:'Create artwork and visual patterns using mathematical equations.'},
+ 'other-math':{name:'Other Math',icon:'🧩',desc:'Explore mathematical questions and challenges from any other field.'}
+};
+const STATUSES=[{id:'start',name:'Not started',cls:'status-start'},{id:'progress',name:'In progress',cls:'status-progress'},{id:'done',name:'Completed',cls:'status-done'}];
+const configured=SUPABASE_URL.startsWith('https://') && SUPABASE_ANON_KEY.length>20 && !SUPABASE_URL.includes('YOUR_') && !SUPABASE_ANON_KEY.includes('YOUR_');
+const db=configured && window.supabase ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+let currentCategory=null, topics=[], currentTopic=null, currentUser=null, authMode='login';
+const $=id=>document.getElementById(id);
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg){$('toastRoot').innerHTML=`<div class="toast">${escapeHtml(msg)}</div>`;setTimeout(()=>$('toastRoot').innerHTML='',2800);}
+function requireDB(){if(!db){toast('The site administrator needs to configure the Supabase connection.');return false;}return true;}
+
+function userName(user=currentUser){return user?.user_metadata?.display_name || user?.email?.split('@')[0] || 'Member';}
+function requireLogin(){if(!currentUser){toast('Please log in to use this feature.');openAuthModal('login');return false;}return true;}
+function updateAuthUI(){
+ const a=$('authBtn'),l=$('logoutBtn');
+ if(currentUser){a.textContent=userName();a.title=currentUser.email||'';l.classList.remove('hidden');}
+ else{a.textContent='Log in';a.title='';l.classList.add('hidden');}
+ const add=$('addBtn');if(add)add.textContent=currentUser?'＋ Add a topic':'＋ Log in to contribute';
+ if($('commentForm')){const au=$('commentForm').querySelector('input[name="author"]');if(au)au.classList.add('hidden');const area=$('commentForm').querySelector('textarea');area.disabled=!currentUser;area.placeholder=currentUser?'Share an idea or ask a question...':'Log in to join the discussion.';$('commentForm').querySelector('button').disabled=!currentUser;}
+ if($('uploadForm')){$('fileInput').disabled=!currentUser;$('uploadForm').querySelector('button').disabled=!currentUser;}
+ if($('detailStatus')&&currentTopic)$('detailStatus').disabled=!currentUser||currentTopic.user_id!==currentUser.id;
+ document.querySelectorAll('[data-status]').forEach(el=>{const t=topics.find(x=>x.id===el.dataset.id);el.disabled=!currentUser||t?.user_id!==currentUser.id;});
+}
+async function refreshAuth(){if(!db){updateAuthUI();return;}const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;updateAuthUI();}
+function openAuthModal(mode='login'){if(!requireDB())return;authMode=mode;renderAuthModal();}
+function renderAuthModal(){
+ const signup=authMode==='signup';
+ $('modalRoot').innerHTML=`<div class="modal-backdrop" id="authBackdrop"><form class="modal" id="authForm">
+ <h2>${signup?'Create account':'Welcome back'}</h2><p class="hint">${signup?'Create an account to contribute to λ Lab.':'Log in to create topics and join discussions.'}</p>
+ ${signup?'<label class="field"><span>Display name</span><input name="display_name" maxlength="30" required placeholder="Your name" /></label>':''}
+ <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required placeholder="you@example.com" /></label>
+ <label class="field"><span>Password</span><input name="password" type="password" minlength="6" autocomplete="${signup?'new-password':'current-password'}" required placeholder="At least 6 characters" /></label>
+ <div class="auth-error" id="authError"></div><div class="modal-actions"><button type="button" class="ghost" id="authCancel">Cancel</button><button class="primary" type="submit">${signup?'Sign up':'Log in'}</button></div>
+ <button type="button" class="auth-switch" id="authSwitch">${signup?'Already have an account? Log in':'New to λ Lab? Create an account'}</button></form></div>`;
+ $('authCancel').onclick=closeModal;$('authBackdrop').onclick=e=>{if(e.target.id==='authBackdrop')closeModal();};
+ $('authSwitch').onclick=()=>{authMode=signup?'login':'signup';renderAuthModal();};$('authForm').onsubmit=submitAuth;
+}
+async function submitAuth(e){
+ e.preventDefault();const f=new FormData(e.target),email=String(f.get('email')).trim(),password=String(f.get('password'));
+ const btn=e.target.querySelector('button[type="submit"]'),err=$('authError');btn.disabled=true;err.textContent='';
+ let result;
+ if(authMode==='signup'){const display_name=String(f.get('display_name')||'').trim();result=await db.auth.signUp({email,password,options:{data:{display_name}}});}
+ else result=await db.auth.signInWithPassword({email,password});
+ btn.disabled=false;
+ if(result.error){err.textContent=result.error.message;return;}
+ const wasSignup=authMode==='signup';
+ if(wasSignup&&!result.data.session){closeModal();toast('Account created! Please verify your email before logging in.');return;}
+ currentUser=result.data.user||result.data.session?.user||null;updateAuthUI();closeModal();toast(wasSignup?'Account created.':'Logged in.');
+ if(currentCategory)loadTopics();if(currentTopic)openTopic(currentTopic.id);
+}
+async function logout(){if(!db||!currentUser)return;const {error}=await db.auth.signOut();if(error){toast('Could not log out: '+error.message);return;}currentUser=null;updateAuthUI();toast('Logged out.');if(currentCategory)loadTopics();if(currentTopic)openTopic(currentTopic.id);}
+
+function showHome(){currentCategory=null;$('homeView').classList.remove('hidden');$('boardView').classList.add('hidden');$('detailView').classList.add('hidden');loadCounts();}
+function showBoard(id){currentCategory=id;const c=CATEGORIES[id];$('homeView').classList.add('hidden');$('detailView').classList.add('hidden');$('boardView').classList.remove('hidden');$('boardIcon').textContent=c.icon;$('boardName').textContent=c.name;$('boardDesc').textContent=c.desc;$('searchInput').value='';loadTopics();}
+async function loadCounts(){if(!db)return;const {data,error}=await db.from('topics').select('category');if(error)return;document.querySelectorAll('.category').forEach(el=>{const n=(data||[]).filter(t=>t.category===el.dataset.cat).length;el.querySelector('.cat-count').textContent=`${n} topics`;});}
+async function loadTopics(){
+ $('boardContent').innerHTML='<div class="loading">Loading topics...</div>';
+ if(!requireDB()){$('boardContent').innerHTML='<div class="empty">The server connection has not been configured yet.</div>';return;}
+ const {data,error}=await db.from('topics').select('*').eq('category',currentCategory).order('created_at',{ascending:false});
+ if(error){$('boardContent').textContent='Could not load topics: '+error.message;return;}
+ topics=data||[];renderBoard();loadCounts();
+}
+function renderBoard(){
+ const q=$('searchInput').value.trim().toLowerCase();
+ const filtered=topics.filter(t=>(t.title+' '+(t.description||'')).toLowerCase().includes(q));
+ $('boardContent').innerHTML=`<div class="columns">${STATUSES.map(s=>{const arr=filtered.filter(t=>t.status===s.id);return `<div class="column"><div class="column-head"><span class="status-label"><i class="dot ${s.cls}"></i>${s.name}</span><span class="count">${arr.length}</span></div><div class="cards">${arr.length?arr.map(topicCard).join(''):'<div class="empty">No topics yet.</div>'}</div></div>`}).join('')}</div>`;
+ $('boardContent').querySelectorAll('[data-status]').forEach(sel=>sel.addEventListener('click',e=>e.stopPropagation()));
+ $('boardContent').querySelectorAll('[data-status]').forEach(sel=>sel.addEventListener('change',e=>{e.stopPropagation();changeStatus(sel.dataset.id,sel.value);}));
+ $('boardContent').querySelectorAll('[data-topic]').forEach(el=>el.addEventListener('click',()=>openTopic(el.dataset.topic)));
+}
+function topicCard(t){return `<article class="topic" data-topic="${escapeHtml(t.id)}"><h3>${escapeHtml(t.title)}</h3>${t.description?`<p>${escapeHtml(t.description)}</p>`:''}<div class="topic-foot"><small>${escapeHtml(t.author||'Anonymous')} · View details ↗</small><select aria-label="Change progress status" data-status data-id="${escapeHtml(t.id)}" ${!currentUser||t.user_id!==currentUser.id?"disabled":""}>${STATUSES.map(s=>`<option value="${s.id}" ${t.status===s.id?'selected':''}>${s.name}</option>`).join('')}</select></div></article>`;}
+async function changeStatus(id,status){if(!requireDB()||!requireLogin())return;const {error}=await db.from('topics').update({status}).eq('id',id);if(error){toast('Could not update status: '+error.message);return;}toast('Status updated.');loadTopics();}
+function openModal(){
+ if(!requireDB()||!requireLogin())return;
+ $('modalRoot').innerHTML=`<div class="modal-backdrop" id="backdrop"><form class="modal" id="topicForm"><h2>Create a new topic</h2><p class="hint">Share a mathematical question or topic with the community.</p><label class="field"><span>Topic title *</span><input name="title" maxlength="100" required placeholder="e.g. Designing my own logical operation system" /></label><label class="field"><span>Description (optional)</span><textarea name="description" maxlength="1500" placeholder="Describe what you would like to explore."></textarea></label><div class="modal-actions"><button type="button" class="ghost" id="cancelModal">Cancel</button><button class="primary" type="submit">Create topic</button></div></form></div>`;
+ $('cancelModal').onclick=closeModal;$('backdrop').onclick=e=>{if(e.target.id==='backdrop')closeModal();};$('topicForm').onsubmit=submitTopic;
+}
+function closeModal(){$('modalRoot').innerHTML='';}
+async function submitTopic(e){
+ e.preventDefault();const f=new FormData(e.target);
+ const item={category:currentCategory,title:String(f.get('title')).trim(),description:String(f.get('description')).trim(),author:userName(),user_id:currentUser.id,status:'start'};
+ if(!item.title)return;
+ const {error}=await db.from('topics').insert(item);
+ if(error){toast('Could not create topic: '+error.message);return;}
+ closeModal();toast('Topic created.');loadTopics();
+}
+async function openTopic(id){
+ if(!requireDB())return;
+ const {data,error}=await db.from('topics').select('*').eq('id',id).single();
+ if(error){toast('Could not load the topic.');return;}
+ currentTopic=data;
+ $('homeView').classList.add('hidden');$('boardView').classList.add('hidden');$('detailView').classList.remove('hidden');
+ $('detailCategory').textContent=CATEGORIES[data.category]?.name||data.category;
+ $('detailTitle').textContent=data.title;
+ $('detailMeta').textContent=`${data.author||'Anonymous'} · ${new Date(data.created_at).toLocaleString("en-US")}`;
+ $('detailDescription').textContent=data.description||'No description provided.';
+ $('detailStatus').innerHTML=STATUSES.map(s=>`<option value="${s.id}" ${data.status===s.id?'selected':''}>${s.name}</option>`).join('');
+ $('detailStatus').disabled=!currentUser||data.user_id!==currentUser.id;
+ $('detailStatus').onchange=async()=>{if(!requireLogin())return;const {error}=await db.from('topics').update({status:$('detailStatus').value}).eq('id',data.id).eq('user_id',currentUser.id);if(error)toast('Could not update status');else{currentTopic.status=$('detailStatus').value;toast('Status updated.');}};
+ $('uploadForm').onsubmit=uploadAttachment;
+ $('commentForm').onsubmit=postComment;
+ await Promise.all([loadAttachments(),loadComments()]);updateAuthUI();
+}
+async function loadAttachments(){
+ const {data,error}=await db.from('attachments').select('*').eq('topic_id',currentTopic.id).order('created_at',{ascending:true});
+ if(error){$('attachmentList').innerHTML='<div class="empty">Could not load the file list.</div>';return;}
+ $('attachmentList').innerHTML=data.length?data.map(a=>`<div class="attachment"><div><a href="${escapeHtml(a.public_url)}" target="_blank" rel="noopener">${escapeHtml(a.file_name)}</a><br><small>${formatBytes(a.file_size)} · ${escapeHtml(a.author||'Anonymous')}</small></div><a href="${escapeHtml(a.public_url)}" target="_blank" rel="noopener">Open ↗</a></div>`).join(''):'<div class="empty">No files attached yet.</div>';
+}
+async function uploadAttachment(e){
+ e.preventDefault();if(!requireLogin())return;const file=$('fileInput').files[0];if(!file)return;
+ if(file.size>MAX_FILE_SIZE){toast('Files must be 10 MB or smaller.');return;}
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+ const path=`${currentTopic.id}/${crypto.randomUUID()}-${safeName}`;
+ const btn=$('uploadForm').querySelector('button');btn.disabled=true;btn.textContent='Uploading...';
+ const {error:upErr}=await db.storage.from(STORAGE_BUCKET).upload(path,file,{upsert:false});
+ if(upErr){toast('Upload failed: '+upErr.message+' (check the Storage bucket and policies)');btn.disabled=false;btn.textContent='Upload file';return;}
+ const {data:{publicUrl}}=db.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+ const {error:metaErr}=await db.from('attachments').insert({topic_id:currentTopic.id,file_name:file.name,file_path:path,public_url:publicUrl,file_size:file.size,author:userName(),user_id:currentUser.id});
+ if(metaErr){toast('The file uploaded, but its record could not be saved: '+metaErr.message);}
+ else{toast('File attached.');$('fileInput').value='';await loadAttachments();}
+ btn.disabled=false;btn.textContent='Upload file';
+}
+async function loadComments(){
+ const {data,error}=await db.from('comments').select('*').eq('topic_id',currentTopic.id).order('created_at',{ascending:true});
+ if(error){$('commentList').innerHTML='<div class="empty">Could not load the discussion.</div>';return;}
+ $('commentList').innerHTML=data.length?data.map(c=>`<article class="comment"><div class="comment-head"><strong>${escapeHtml(c.author||'Anonymous')}</strong><span>${new Date(c.created_at).toLocaleString("en-US")}</span></div><div class="comment-body">${escapeHtml(c.content)}</div></article>`).join(''):'<div class="empty">No comments yet. Be the first to share your thoughts.</div>';
+}
+async function postComment(e){
+ e.preventDefault();if(!requireLogin())return;const f=new FormData(e.target);const content=String(f.get('content')).trim();if(!content)return;
+ const author=userName();
+ const {error}=await db.from('comments').insert({topic_id:currentTopic.id,author,content,user_id:currentUser.id});
+ if(error){toast('Could not post comment: '+error.message);return;}
+ e.target.reset();await loadComments();toast('Comment posted.');
+}
+function formatBytes(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(1)+' MB';}
+document.querySelectorAll('.category').forEach(el=>el.addEventListener('click',()=>showBoard(el.dataset.cat)));
+$('authBtn').onclick=()=>currentUser?toast('Logged in as '+userName()):openAuthModal('login');$('logoutBtn').onclick=logout;
+$('homeBrand').onclick=showHome;$('backBtn').onclick=showHome;$('detailBackBtn').onclick=()=>showBoard(currentCategory);$('addBtn').onclick=openModal;$('searchInput').addEventListener('input',renderBoard);
+$('aboutBtn').onclick=()=>toast('λ Lab — An open space where anyone can propose mathematical topics and explore them together.');
+updateConnectionState();
+async function updateConnectionState(){/* connection indicator intentionally removed */}
+if(db){db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAuthUI();});refreshAuth();}
+updateAuthUI();
+loadCounts();
+</script>
+</body>
+</html>
